@@ -274,3 +274,10 @@ apify push     # builds .actor/Dockerfile and deploys to your Apify account
 ```
 
 Entry: [umbra/apify/main.py](umbra/apify/main.py). Requires an Apify account.
+
+## Licence and commercial use
+
+Umbra is source-available under the [Elastic License 2.0](LICENSE). You may use it, including inside your company and
+in your own CI, at no cost. You may not offer Umbra to others as a hosted or managed service, or remove the licence
+notices. For a commercial licence (hosted resale, OEM, white-label) or support,
+[get in touch](https://github.com/eliem08/umbra/issues/new?title=Umbra%20commercial%20licence&labels=sales).
