@@ -1,0 +1,162 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": true,
+    "properties": {
+      "auth": {
+        "description": "Auth info detected for this route, or null when no auth info was found",
+        "example": {
+          "requires_auth": false,
+          "roles": [],
+          "scheme": null,
+          "scopes": [],
+          "type": null
+        },
+        "nullable": true,
+        "properties": {
+          "requires_auth": {
+            "description": "Whether the route requires authentication",
+            "example": false,
+            "nullable": true,
+            "type": "boolean"
+          },
+          "roles": {
+            "description": "Roles allowed on the route, when detected",
+            "example": [],
+            "nullable": true,
+            "type": "array"
+          },
+          "scheme": {
+            "description": "Auth scheme detected, when any",
+            "example": null,
+            "nullable": true,
+            "type": "string"
+          },
+          "scopes": {
+            "description": "Scopes required on the route, when detected",
+            "example": [],
+            "nullable": true,
+            "type": "array"
+          },
+          "type": {
+            "description": "Auth type detected, when any",
+            "example": null,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object",
+        "additionalProperties": true
+      },
+      "auth_required": {
+        "description": "Whether the route requires authentication (copied from auth.requires_auth when auth info is present)",
+        "example": false,
+        "nullable": true,
+        "type": "boolean"
+      },
+      "file": {
+        "description": "Source file where the route is defined, relative to the scanned repo root, or null",
+        "example": "app/api/routes/private.py",
+        "nullable": true,
+        "type": "string"
+      },
+      "handler": {
+        "description": "Handler function name for the route, or null",
+        "example": "create_user",
+        "nullable": true,
+        "type": "string"
+      },
+      "is_new": {
+        "description": "Whether the route was introduced or changed inside the --since git window",
+        "example": false,
+        "nullable": true,
+        "type": "boolean"
+      },
+      "is_shadow": {
+        "description": "Whether the route exists in code but is missing from the OpenAPI spec",
+        "example": true,
+        "nullable": true,
+        "type": "boolean"
+      },
+      "line": {
+        "description": "Line number where the route is defined, or null",
+        "example": 42,
+        "nullable": true,
+        "type": "integer"
+      },
+      "method": {
+        "description": "HTTP method of the route",
+        "example": "POST",
+        "nullable": true,
+        "type": "string"
+      },
+      "parameters": {
+        "description": "Parameters declared on the route",
+        "example": [],
+        "nullable": true,
+        "type": "array"
+      },
+      "path": {
+        "description": "Route path",
+        "example": "/private/users",
+        "nullable": true,
+        "type": "string"
+      },
+      "returns": {
+        "description": "Return type annotation of the handler, or null",
+        "example": null,
+        "nullable": true,
+        "type": "string"
+      },
+      "source": {
+        "description": "Where the route came from; openapi for spec-matched routes",
+        "example": "openapi",
+        "nullable": true,
+        "type": "string"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "views": {
+    "overview": {
+      "description": "One row per scanned route: method, path, shadow and auth status, source location",
+      "display": {
+        "component": "table",
+        "properties": {}
+      },
+      "title": "Routes",
+      "transformation": {
+        "fields": [
+          "method",
+          "path",
+          "is_shadow",
+          "auth_required",
+          "is_new",
+          "file",
+          "line",
+          "handler"
+        ]
+      }
+    },
+    "shadow": {
+      "description": "Routes missing from the OpenAPI spec",
+      "display": {
+        "component": "table",
+        "properties": {}
+      },
+      "title": "Shadow endpoints",
+      "transformation": {
+        "fields": [
+          "method",
+          "path",
+          "file",
+          "line",
+          "handler"
+        ]
+      }
+    }
+  }
+}

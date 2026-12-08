@@ -1,0 +1,23 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Umbra scan reports",
+  "description": "Scan report and SARIF report written to the default key-value store (only when an openapi input was supplied).",
+  "collections": {
+    "report": {
+      "title": "Scan report",
+      "description": "Scan report as JSON (ScannerReport: parsed_routes_count, registered_routes_count, coverage_ratio, shadow_endpoints, missing_auth_endpoints, new_endpoints). Written only when an openapi input was supplied.",
+      "key": "REPORT",
+      "contentTypes": [
+        "application/json"
+      ]
+    },
+    "sarif": {
+      "title": "SARIF report",
+      "description": "SARIF 2.1.0 report for GitHub code scanning. Written only when an openapi input was supplied.",
+      "key": "SARIF",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

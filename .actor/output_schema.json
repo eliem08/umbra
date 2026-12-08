@@ -1,0 +1,23 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "description": "Scanned routes in the default dataset, plus the scan report and SARIF report in the default key-value store (REPORT and SARIF keys, written only when an openapi input was supplied).",
+  "properties": {
+    "reportUrl": {
+      "description": "URL of the REPORT record in the default key-value store: the scan report as JSON (parsed/registered route counts, coverage ratio, shadow, missing-auth and new endpoint lists)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/REPORT",
+      "type": "string"
+    },
+    "routesDatasetUrl": {
+      "description": "URL of the default dataset with one item per scanned route",
+      "template": "{{links.apiDefaultDatasetUrl}}?format=json&view=overview",
+      "type": "string"
+    },
+    "sarifUrl": {
+      "description": "URL of the SARIF record in the default key-value store: the SARIF 2.1.0 report for GitHub code scanning",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SARIF",
+      "type": "string"
+    }
+  },
+  "title": "Umbra scan results",
+  "type": "object"
+}
